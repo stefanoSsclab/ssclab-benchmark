@@ -134,6 +134,8 @@ public final class SingleProblemWorker {
 
         long t0 = System.nanoTime();
         MILP milp = new MILP(mpsPath, FormatType.MPS).setThreadsNumber(threadsEnum);
+        // Disable the default 10M simplex cap so the wall-clock timeout is the sole stopping budget (matching ojAlgo)
+        milp.setNumMaxSimplexs(1_000_000_000);
         long t1 = System.nanoTime();
 
         SolutionType st = milp.resolve();
