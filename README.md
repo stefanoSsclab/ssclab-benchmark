@@ -1,0 +1,73 @@
+# SSCLab MILP Benchmark (`SSC-LP` vs `ojAlgo`)
+
+A transparent, self-contained, and reproducible **MIPLIB 2017** Mixed-Integer Linear Programming (MILP) benchmark harness comparing two open-source pure-Java solvers:
+
+- **SSC-LP `5.1.2`** (`org.ssclab:SSC-LP:5.1.2`)
+- **ojAlgo `58.2.0`** (`org.ojalgo:ojalgo:58.2.0`)
+
+Both dependencies are resolved directly from Maven Central.
+
+---
+
+## Fairness & Methodology
+
+To keep the comparison as symmetric and reproducible as possible:
+
+1. **Identical native `.mps` input**: both solvers parse the exact same raw MIPLIB 2017 `.mps` file using their own native MPS parser (no cross-solver translation or pre-presolving bias).
+2. **Isolated child JVM per `(solver, instance)`**: every run executes inside a fresh child JVM process (`SingleProblemWorker`) with identical `-Xmx` heap size, thread limit (`--threads`), and hard wall-clock timeout (`--timeoutSec`). This prevents GC, memory, or cross-solver JIT interference.
+3. **Symmetric pre-timer micro warm-up (`--warmup=true`)**: before starting `t0 = System.nanoTime()`, each child JVM solves a tiny 2-variable dummy MILP in memory using the active solver. This keeps initial class-loading out of the timed region for both solvers while preserving full per-instance process isolation.
+4. **Separate `Parse` and `Solve` timings**: the CSV and summary report both **Solve Time** and **Total Time (`Parse + Solve`)**.
+5. **Independent objective verification**: whenever both solvers report `OPTIMAL`, their objective values are cross-checked (`|z1 - z2| <= 1e-4 * (1 + |z1|)`).
+6. **Standard MILP statistics**: the summary computes **Shifted Geometric Mean (shift = 1 s)**, Median, Arithmetic Mean, Total Sum, and Head-to-Head Wins — both across **all common optimal instances** and across the **non-trivial subset (`>= 1.0 s`)**.
+
+---
+
+## Requirements
+
+- **Java 22+** (required by `ojAlgo 58.2.0`)
+- **Apache Maven 3.8+**
+- MIPLIB 2017 `.mps` files downloaded from [miplib.zib.de](https://miplib.zib.de/) placed in a local directory (e.g., `./bench`).
+
+---
+
+## Quick Start (Local)
+
+### 1. Eclipse
+Import via **File -> Import -> Maven -> Existing Maven Projects** and select this directory.
+
+### 2. Windows
+```bat
+scripts\run_benchmark.bat --dir=C:\path\to\bench --timeoutSec=300 --threads=4 --xmx=8g
+```
+
+### 3. Linux / macOS
+```bash
+chmod +x scripts/run_benchmark.sh
+./scripts/run_benchmark.sh --dir=./bench --timeoutSec=300 --threads=4 --xmx=8g
+```
+
+### CLI Options
+| Option | Default | Description |
+| :--- | :--- | :--- |
+| `--dir=<path>` | `bench` | Directory containing `.mps` files |
+| `--timeoutSec=<n>` | `300` | Hard wall-clock timeout per `(solver, problem)` in seconds |
+| `--threads=<n>` | `4` | Thread budget passed to both SSC-LP and ojAlgo |
+| `--xmx=<size>` | `8g` | JVM max heap size for each child worker |
+| `--warmup=<bool>` | `true` | Run symmetric 2-variable dummy MILP before timing |
+| `--out=<path>` | `results/miplib_ssc_vs_ojalgo.csv` | Output CSV file (also writes `*_summary.txt`) |
+| `--limit=<n>` | `0` | Max number of `.mps` files to run (`0` = all) |
+| `--maxSizeMb=<d>` | `0` | Optional file size cap in MB (`0` = no limit) |
+| `--resume=<bool>` | `true` | Skip instances already recorded in `--out` CSV |
+
+---
+
+## Running on Google Colab
+
+See [colab/benchmark_java_colab.ipynb](colab/benchmark_java_colab.ipynb) for a ready-to-run Colab notebook (recommended runtime: **CPU + High-RAM**) that installs OpenJDK 22, fetches `SSC-LP 5.1.2` and `ojAlgo 58.2.0` from Maven Central, and streams live results directly to Google Drive.
+
+---
+
+## License
+
+This benchmark harness is released under the **Apache License 2.0**.
+**ojAlgo** is © Optimatika (MIT License); **SSC-LP** is © SSCLab (Apache 2.0 / GPLv3); **MIPLIB 2017** instances are maintained by ZIB Berlin.

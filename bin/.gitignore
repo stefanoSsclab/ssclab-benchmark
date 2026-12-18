@@ -1,0 +1,22 @@
+# Maven / Java build artifacts
+target/
+*.class
+*.jar
+
+# Eclipse / IDE metadata
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+.vscode/
+
+# Local MIPLIB .mps instances (download from https://miplib.zib.de/)
+bench/
+local/
+*.mps
+*.mps.gz
+
+# OS files
+.DS_Store
+Thumbs.db
