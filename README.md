@@ -2,7 +2,7 @@
 
 A transparent, self-contained, and reproducible **MIPLIB 2017** Mixed-Integer Linear Programming (MILP) benchmark harness comparing two open-source pure-Java solvers:
 
-- **SSC-LP `5.1.2`** (`org.ssclab:SSC-LP:5.1.2`)
+- **SSC-LP `5.1.3`** (`org.ssclab:SSC-LP:5.1.3`)
 - **ojAlgo `58.2.0`** (`org.ojalgo:ojalgo:58.2.0`)
 
 Both dependencies are resolved directly from Maven Central.
@@ -26,7 +26,7 @@ To keep the comparison as symmetric and reproducible as possible:
 
 - **Java 22+** (required by `ojAlgo 58.2.0`)
 - **Apache Maven 3.8+**
-- MIPLIB 2017 `.mps` files downloaded from [miplib.zib.de](https://miplib.zib.de/) placed in a local directory (e.g., `./bench`).
+- All 104 MIPLIB `.mps` benchmark instances are already included in `resource/bench_104/` (originally downloaded from [miplib.zib.de](https://miplib.zib.de/)).
 
 ---
 
@@ -37,21 +37,22 @@ Import via **File -> Import -> Maven -> Existing Maven Projects** and select thi
 
 ### 2. Windows
 ```bat
-scripts\run_benchmark.bat --dir=C:\path\to\bench --timeoutSec=300 --threads=4 --xmx=8g
+scripts\run_benchmark.bat
 ```
+*(Uses `resource\bench_104`, `--timeoutSec=300 --threads=8 --xmx=8g --warmup=true` by default; any option can be overridden on the command line.)*
 
 ### 3. Linux / macOS
 ```bash
 chmod +x scripts/run_benchmark.sh
-./scripts/run_benchmark.sh --dir=./bench --timeoutSec=300 --threads=4 --xmx=8g
+./scripts/run_benchmark.sh
 ```
 
 ### CLI Options
 | Option | Default | Description |
 | :--- | :--- | :--- |
-| `--dir=<path>` | `bench` | Directory containing `.mps` files |
+| `--dir=<path>` | `resource/bench_104` | Directory containing `.mps` files |
 | `--timeoutSec=<n>` | `300` | Hard wall-clock timeout per `(solver, problem)` in seconds |
-| `--threads=<n>` | `4` | Thread budget passed to both SSC-LP and ojAlgo |
+| `--threads=<n>` | `8` | Thread budget passed to both SSC-LP and ojAlgo |
 | `--xmx=<size>` | `8g` | JVM max heap size for each child worker |
 | `--warmup=<bool>` | `true` | Run symmetric 2-variable dummy MILP before timing |
 | `--out=<path>` | `results/miplib_ssc_vs_ojalgo.csv` | Output CSV file (also writes `*_summary.txt`) |
@@ -63,7 +64,7 @@ chmod +x scripts/run_benchmark.sh
 
 ## Running on Google Colab
 
-See [colab/benchmark_java_colab.ipynb](colab/benchmark_java_colab.ipynb) for a ready-to-run Colab notebook (recommended runtime: **CPU + High-RAM**) that installs OpenJDK 22, fetches `SSC-LP 5.1.2` and `ojAlgo 58.2.0` from Maven Central, and streams live results directly to Google Drive.
+See [colab/benchmark_java_colab.ipynb](colab/benchmark_java_colab.ipynb) for a ready-to-run Colab notebook (recommended runtime: **CPU + High-RAM**) that installs OpenJDK 22, fetches `SSC-LP 5.1.3` and `ojAlgo 58.2.0` from Maven Central, and streams live results directly to Google Drive.
 
 ---
 

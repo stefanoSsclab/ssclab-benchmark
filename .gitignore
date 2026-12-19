@@ -11,12 +11,19 @@ target/
 *.iml
 .vscode/
 
-# Local MIPLIB .mps instances (download from https://miplib.zib.de/)
+# Local MIPLIB .mps instances (keep resource/bench_104 tracked on GitHub)
 bench/
 local/
 *.mps
 *.mps.gz
+!resource/bench_104/*.mps
+
+# Python virtual environments & caches
+.venv/
+__pycache__/
+*.pyc
 
 # OS files
 .DS_Store
 Thumbs.db
+results/

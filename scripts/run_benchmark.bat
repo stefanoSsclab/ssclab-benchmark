@@ -17,7 +17,7 @@ if errorlevel 1 (
 )
 
 echo ============================================================================
-echo  Building ssclab-benchmark and resolving Maven classpath (SSC-LP 5.1.2 vs ojAlgo 58.2.0)...
+echo  Building ssclab-benchmark and resolving Maven classpath (SSC-LP 5.1.3 vs ojAlgo 58.2.0)...
 echo ============================================================================
 call mvn -q compile dependency:build-classpath -Dmdep.outputFile=target\bench-cp.txt
 if errorlevel 1 (
@@ -31,9 +31,9 @@ set "FULL_CP=target\classes;%DEPS_CP%"
 
 echo.
 java -Xmx512m -cp "%FULL_CP%" org.ssclab.benchmark.MiplibBenchmarkRunner ^
-    --dir=bench ^
+    --dir=resource\bench_104 ^
     --timeoutSec=300 ^
-    --threads=4 ^
+    --threads=8 ^
     --xmx=8g ^
     --warmup=true ^
     --out=results\miplib_ssc_vs_ojalgo.csv ^
