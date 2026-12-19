@@ -17,7 +17,7 @@ if errorlevel 1 (
 )
 
 echo ============================================================================
-echo  Building ssclab-benchmark and resolving Maven classpath (SSC-LP 5.1.3 vs ojAlgo 58.2.0)...
+echo  Building ssclab-benchmark and resolving Maven classpath (SSC-LP 5.1.4 vs ojAlgo 58.2.0)...
 echo ============================================================================
 call mvn -q compile dependency:build-classpath -Dmdep.outputFile=target\bench-cp.txt
 if errorlevel 1 (

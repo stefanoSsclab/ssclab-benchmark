@@ -2,10 +2,34 @@
 
 A transparent, self-contained, and reproducible **MIPLIB 2017** Mixed-Integer Linear Programming (MILP) benchmark harness comparing two open-source pure-Java solvers:
 
-- **SSC-LP `5.1.3`** (`org.ssclab:SSC-LP:5.1.3`)
+- **SSC-LP `5.1.4`** (`org.ssclab:SSC-LP:5.1.4`)
 - **ojAlgo `58.2.0`** (`org.ojalgo:ojalgo:58.2.0`)
 
-Both dependencies are resolved directly from Maven Central.
+Both dependencies are resolved automatically from Maven Central, and all **104 MIPLIB `.mps` instances** are already included in `resource/bench_104/`.
+
+---
+
+## Quick Start (3 Commands)
+
+**Requirements:** Java 22+ (required by `ojAlgo 58.2.0`) and Apache Maven 3.8+.
+
+### Linux / macOS
+```bash
+git clone https://github.com/stefanoSsclab/ssclab-benchmark.git
+cd ssclab-benchmark
+./scripts/run_benchmark.sh --dir=./resource/bench_104 --timeoutSec=300 --threads=8 --xmx=8g --warmup=true
+```
+*(If needed, run `chmod +x scripts/run_benchmark.sh` first. Want a quick 5-instance smoke test? Append `--limit=5`.)*
+
+### Windows
+```bat
+git clone https://github.com/stefanoSsclab/ssclab-benchmark.git
+cd ssclab-benchmark
+scripts\run_benchmark.bat --dir=.\resource\bench_104 --timeoutSec=300 --threads=8 --xmx=8g --warmup=true
+```
+
+### Eclipse
+Import via **File -> Import -> Maven -> Existing Maven Projects** and select this directory (use a JDK 22+ runtime).
 
 ---
 
@@ -13,41 +37,16 @@ Both dependencies are resolved directly from Maven Central.
 
 To keep the comparison as symmetric and reproducible as possible:
 
-1. **Identical native `.mps` input**: both solvers parse the exact same raw MIPLIB 2017 `.mps` file using their own native MPS parser (no cross-solver translation or pre-presolving bias).
+1. **Identical native `.mps` input**: both solvers parse the exact same raw MIPLIB `.mps` file using their own native MPS parser (no cross-solver translation or pre-presolving bias).
 2. **Isolated child JVM per `(solver, instance)`**: every run executes inside a fresh child JVM process (`SingleProblemWorker`) with identical `-Xmx` heap size, thread limit (`--threads`), and hard wall-clock timeout (`--timeoutSec`). This prevents GC, memory, or cross-solver JIT interference.
 3. **Symmetric pre-timer micro warm-up (`--warmup=true`)**: before starting `t0 = System.nanoTime()`, each child JVM solves a tiny 2-variable dummy MILP in memory using the active solver. This keeps initial class-loading out of the timed region for both solvers while preserving full per-instance process isolation.
 4. **Separate `Parse` and `Solve` timings**: the CSV and summary report both **Solve Time** and **Total Time (`Parse + Solve`)**.
 5. **Independent objective verification**: whenever both solvers report `OPTIMAL`, their objective values are cross-checked (`|z1 - z2| <= 1e-4 * (1 + |z1|)`).
-6. **Standard MILP statistics**: the summary computes **Shifted Geometric Mean (shift = 1 s)**, Median, Arithmetic Mean, Total Sum, and Head-to-Head Wins — both across **all common optimal instances** and across the **non-trivial subset (`>= 1.0 s`)**.
+6. **Standard MILP statistics**: the summary computes **Shifted Geometric Mean (+1s & +10s)**, Median, Arithmetic Mean, Total Sum, **PAR-2**, **Mean CV across runs**, and Head-to-Head Wins — both across **all common optimal instances** and across the **non-trivial subset (`>= 1.0 s`)**.
 
 ---
 
-## Requirements
-
-- **Java 22+** (required by `ojAlgo 58.2.0`)
-- **Apache Maven 3.8+**
-- All 104 MIPLIB `.mps` benchmark instances are already included in `resource/bench_104/` (originally downloaded from [miplib.zib.de](https://miplib.zib.de/)).
-
----
-
-## Quick Start (Local)
-
-### 1. Eclipse
-Import via **File -> Import -> Maven -> Existing Maven Projects** and select this directory.
-
-### 2. Windows
-```bat
-scripts\run_benchmark.bat
-```
-*(Uses `resource\bench_104`, `--timeoutSec=300 --threads=8 --xmx=8g --warmup=true` by default; any option can be overridden on the command line.)*
-
-### 3. Linux / macOS
-```bash
-chmod +x scripts/run_benchmark.sh
-./scripts/run_benchmark.sh
-```
-
-### CLI Options
+## CLI Options
 | Option | Default | Description |
 | :--- | :--- | :--- |
 | `--dir=<path>` | `resource/bench_104` | Directory containing `.mps` files |
@@ -64,7 +63,7 @@ chmod +x scripts/run_benchmark.sh
 
 ## Running on Google Colab
 
-See [colab/benchmark_java_colab.ipynb](colab/benchmark_java_colab.ipynb) for a ready-to-run Colab notebook (recommended runtime: **CPU + High-RAM**) that installs OpenJDK 22, fetches `SSC-LP 5.1.3` and `ojAlgo 58.2.0` from Maven Central, and streams live results directly to Google Drive.
+See [colab/benchmark_java_colab.ipynb](colab/benchmark_java_colab.ipynb) for a ready-to-run Colab notebook (recommended runtime: **CPU + High-RAM**) that installs OpenJDK 22, fetches `SSC-LP 5.1.4` and `ojAlgo 58.2.0` from Maven Central, and streams live results directly to Google Drive.
 
 ---
 

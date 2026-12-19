@@ -98,6 +98,16 @@ def obj_close(a: float | None, b: float | None) -> bool:
     return diff <= OBJ_ABS_TOL or (diff / scale) <= OBJ_REL_TOL
 
 
+STATUS_SEVERITY: dict[str, int] = {
+    "OPTIMAL": 0,
+    "INFEASIBLE": 1,
+    "TIMEOUT": 2,
+    "FAILED": 3,
+    "OOM": 4,
+    "ERROR": 5,
+}
+
+
 def resolve_solver_status(
     statuses: list[str],
     objs: list[float | None],
@@ -105,8 +115,11 @@ def resolve_solver_status(
 ) -> tuple[str, int, float | None, str]:
     """Return (agg_status, opt_count, mean_obj, note).
 
-    Strict rule: OPTIMAL only if present in all N runs, OPTIMAL in all N runs,
-    and all objective values agree within tolerance.
+    Strict rule:
+    - OPTIMAL only if present in all N runs, OPTIMAL in all N runs, and all
+      objective values agree within tolerance.
+    - For mixed outcomes across runs, always keep the worst status according to
+      severity: ERROR > OOM > FAILED > TIMEOUT > INFEASIBLE > OPTIMAL.
     """
     present = len(statuses)
     opt_cnt = sum(1 for s in statuses if s == "OPTIMAL")
@@ -121,7 +134,7 @@ def resolve_solver_status(
             return "OPTIMAL", opt_cnt, sum(valid_objs) / len(valid_objs), ""
         if not valid_objs:
             return "OPTIMAL", opt_cnt, None, ""
-        return "FAILED", opt_cnt, None, "Objective mismatch across runs"
+        return "ERROR", opt_cnt, None, "Objective mismatch across runs"
 
     if inf_cnt == num_runs:
         return "INFEASIBLE", 0, None, ""
@@ -131,8 +144,9 @@ def resolve_solver_status(
         st = next(iter(unique_st))
         return st, opt_cnt, None, ""
 
-    # Mixed runs (e.g. OPTIMAL in 2/3 runs and TIMEOUT/ERROR in 1/3) -> strict FAILED
-    return "FAILED", opt_cnt, None, f"Inconsistent across runs ({opt_cnt}/{num_runs} OPTIMAL: {', '.join(statuses)})"
+    # Mixed runs -> take the worst status by severity (ERROR > OOM > FAILED > TIMEOUT > ...)
+    worst = max(statuses, key=lambda s: STATUS_SEVERITY.get(s, 5))
+    return worst, opt_cnt, None, f"Mixed across runs -> {worst} ({', '.join(statuses)})"
 
 
 def shifted_geo_mean(vals: list[float], shift: float) -> float:
