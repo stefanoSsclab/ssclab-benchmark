@@ -2,8 +2,8 @@
 
 A transparent, self-contained, and reproducible **MIPLIB 2017** Mixed-Integer Linear Programming (MILP) benchmark harness comparing two open-source pure-Java solvers:
 
-- **SSC-LP `5.1.4`** (`org.ssclab:SSC-LP:5.1.4`)
-- **ojAlgo `58.2.0`** (`org.ojalgo:ojalgo:58.2.0`)
+- **SSC-LP `5.1.5`** (`org.ssclab:SSC-LP:5.1.5`, configured in `pom.xml`)
+- **ojAlgo `58.2.0`** (`org.ojalgo:ojalgo:58.2.0`, configured in `pom.xml`)
 
 Both dependencies are resolved automatically from Maven Central, and all **104 MIPLIB `.mps` instances** are already included in `resource/bench_104/`.
 
@@ -63,7 +63,7 @@ To keep the comparison as symmetric and reproducible as possible:
 
 ## Running on Google Colab
 
-See [colab/benchmark_java_colab.ipynb](colab/benchmark_java_colab.ipynb) for a ready-to-run Colab notebook (recommended runtime: **CPU + High-RAM**) that installs OpenJDK 22, fetches `SSC-LP 5.1.4` and `ojAlgo 58.2.0` from Maven Central, and streams live results directly to Google Drive.
+See [colab/benchmark_java_colab.ipynb](colab/benchmark_java_colab.ipynb) for a ready-to-run Colab notebook (recommended runtime: **CPU + High-RAM**) that installs OpenJDK 22, reads the `SSC-LP` and `ojAlgo` versions automatically from `pom.xml`, fetches them from Maven Central, and streams live results directly to Google Drive.
 
 ---
 
