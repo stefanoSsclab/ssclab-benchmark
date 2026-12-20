@@ -7,7 +7,7 @@ A transparent, self-contained, and reproducible **MIPLIB 2017** Mixed-Integer Li
 
 Both dependencies are resolved automatically from Maven Central, and all **104 MIPLIB `.mps` instances** are already included in `resource/bench_104/`.
 
----
+----
 
 ## Quick Start (3 Commands)
 

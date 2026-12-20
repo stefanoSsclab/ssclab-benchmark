@@ -3,7 +3,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-echo "============================================================================"
+echo "============================================================================" 
 echo " Building ssclab-benchmark and resolving Maven classpath from pom.xml..."
 echo "============================================================================"
 JAVA_MAJOR="$(java -version 2>&1 | awk -F'[".]' '/version/ {print $2; exit}')"

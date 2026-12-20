@@ -29,7 +29,7 @@ import polars as pl
 
 
 # Solver versions shown in aggregated JSON and console tables
-SSC_VERSION = "5.1.3"
+SSC_VERSION = "5.1.5"
 OJALGO_VERSION = "58.2.0"
 
 OBJ_ABS_TOL = 1e-4

@@ -1,0 +1,167 @@
+====================================================================================
+ MIPLIB 2017 BENCHMARK: SSC-LP 5.1.5 vs ojAlgo 58.2.0
+====================================================================================
+ Started   : 2026-12-19 15:51:03
+ OS / CPUs : Linux 6.6.159+ (amd64) | vCPUs=8
+ Java      : 22.0.2 (OpenJDK 64-Bit Server VM)
+ Directory : /content/bench_local
+ MPS files : 104
+ Timeout   : 300 s per solver/problem
+ Config    : threads=8 | heap=-Xmx8g | warmup=true
+ Output CSV: /content/drive/MyDrive/COLAB/java_benchmark/results_ssc_5.1.5_vs_ojalgo_58.2.0_run1/miplib_ssc_5.1.5_vs_ojalgo_58.2.0.csv
+====================================================================================
+[  1/104] stein9.mps                       (     3 KB) -> running SSC... OPTIMAL (0.03s) | ojAlgo... OPTIMAL (0.03s) | BOTH OPT | match=YES | oj/ssc=1.25x
+[  2/104] flugpl.mps                       (     4 KB) -> running SSC... OPTIMAL (0.11s) | ojAlgo... OPTIMAL (0.07s) | BOTH OPT | match=YES | oj/ssc=0.65x
+[  3/104] gr4x6.mps                        (     5 KB) -> running SSC... OPTIMAL (0.09s) | ojAlgo... OPTIMAL (0.09s) | BOTH OPT | match=YES | oj/ssc=1.03x
+[  4/104] markshare_4_0.mps                (     5 KB) -> running SSC... OPTIMAL (18.30s) | ojAlgo... OPTIMAL (18.51s) | BOTH OPT | match=YES | oj/ssc=1.01x
+[  5/104] p0033.mps                        (     6 KB) -> running SSC... OPTIMAL (0.07s) | ojAlgo... OPTIMAL (0.10s) | BOTH OPT | match=YES | oj/ssc=1.51x
+[  6/104] stein15.mps                      (     6 KB) -> running SSC... OPTIMAL (0.13s) | ojAlgo... OPTIMAL (0.10s) | BOTH OPT | match=YES | oj/ssc=0.80x
+[  7/104] p0040.mps                        (     7 KB) -> running SSC... OPTIMAL (0.02s) | ojAlgo... OPTIMAL (0.04s) | BOTH OPT | match=YES | oj/ssc=2.08x
+[  8/104] sample2.mps                      (     7 KB) -> running SSC... OPTIMAL (0.26s) | ojAlgo... OPTIMAL (0.19s) | BOTH OPT | match=YES | oj/ssc=0.73x
+[  9/104] pipex.mps                        (    10 KB) -> running SSC... OPTIMAL (0.24s) | ojAlgo... OPTIMAL (0.34s) | BOTH OPT | match=YES | oj/ssc=1.40x
+[ 10/104] mod013.mps                       (    12 KB) -> running SSC... OPTIMAL (0.42s) | ojAlgo... OPTIMAL (0.29s) | BOTH OPT | match=YES | oj/ssc=0.70x
+[ 11/104] enigma.mps                       (    14 KB) -> running SSC... OPTIMAL (2.40s) | ojAlgo... OPTIMAL (0.70s) | BOTH OPT | match=YES | oj/ssc=0.29x
+[ 12/104] bell5.mps                        (    15 KB) -> running SSC... OPTIMAL (39.83s) | ojAlgo... OPTIMAL (2.77s) | BOTH OPT | match=YES | oj/ssc=0.07x
+[ 13/104] misc02.mps                       (    16 KB) -> running SSC... OPTIMAL (0.22s) | ojAlgo... OPTIMAL (0.10s) | BOTH OPT | match=YES | oj/ssc=0.46x
+[ 14/104] egout.mps                        (    16 KB) -> running SSC... OPTIMAL (0.12s) | ojAlgo... OPTIMAL (0.52s) | BOTH OPT | match=YES | oj/ssc=4.16x
+[ 15/104] lseu.mps                         (    17 KB) -> running SSC... OPTIMAL (0.36s) | ojAlgo... OPTIMAL (0.66s) | BOTH OPT | match=YES | oj/ssc=1.82x
+[ 16/104] bell4.mps                        (    17 KB) -> running SSC... OPTIMAL (3.97s) | ojAlgo... OPTIMAL (17.24s) | BOTH OPT | match=YES | oj/ssc=4.34x
+[ 17/104] bm23.mps                         (    17 KB) -> running SSC... OPTIMAL (0.34s) | ojAlgo... OPTIMAL (0.30s) | BOTH OPT | match=YES | oj/ssc=0.87x
+[ 18/104] neos-1425699.mps                 (    18 KB) -> running SSC... OPTIMAL (0.50s) | ojAlgo... OPTIMAL (0.08s) | BOTH OPT | match=YES | oj/ssc=0.16x
+[ 19/104] stein27.mps                      (    19 KB) -> running SSC... OPTIMAL (2.02s) | ojAlgo... OPTIMAL (1.50s) | BOTH OPT | match=YES | oj/ssc=0.74x
+[ 20/104] bell3a.mps                       (    19 KB) -> running SSC... OPTIMAL (6.34s) | ojAlgo... OPTIMAL (2.87s) | BOTH OPT | match=YES | oj/ssc=0.45x
+[ 21/104] bell3b.mps                       (    19 KB) -> running SSC... OPTIMAL (3.46s) | ojAlgo... OPTIMAL (7.13s) | BOTH OPT | match=YES | oj/ssc=2.06x
+[ 22/104] neos-5192052-neckar.mps          (    20 KB) -> running SSC... OPTIMAL (0.08s) | ojAlgo... OPTIMAL (0.11s) | BOTH OPT | match=YES | oj/ssc=1.30x
+[ 23/104] gt2.mps                          (    23 KB) -> running SSC... OPTIMAL (0.57s) | ojAlgo... OPTIMAL (0.93s) | BOTH OPT | match=YES | oj/ssc=1.64x
+[ 24/104] rgn.mps                          (    24 KB) -> running SSC... OPTIMAL (1.00s) | ojAlgo... OPTIMAL (1.30s) | BOTH OPT | match=YES | oj/ssc=1.31x
+[ 25/104] pp08a.mps                        (    27 KB) -> running SSC... OPTIMAL (19.38s) | ojAlgo... OPTIMAL (33.47s) | BOTH OPT | match=YES | oj/ssc=1.73x
+[ 26/104] misc01.mps                       (    28 KB) -> running SSC... OPTIMAL (0.43s) | ojAlgo... OPTIMAL (0.39s) | BOTH OPT | match=YES | oj/ssc=0.91x
+[ 27/104] pk1.mps                          (    31 KB) -> running SSC... OPTIMAL (30.62s) | ojAlgo... OPTIMAL (16.42s) | BOTH OPT | match=YES | oj/ssc=0.54x
+[ 28/104] noswot.mps                       (    31 KB) -> running SSC... TIMEOUT (300.00s) | ojAlgo... TIMEOUT (300.09s)
+[ 29/104] ran13x13.mps                     (    32 KB) -> running SSC... OPTIMAL (39.78s) | ojAlgo... OPTIMAL (74.24s) | BOTH OPT | match=YES | oj/ssc=1.87x
+[ 30/104] enlight8.mps                     (    34 KB) -> running SSC... OPTIMAL (21.72s) | ojAlgo... OPTIMAL (6.30s) | BOTH OPT | match=YES | oj/ssc=0.29x
+[ 31/104] rlp1.mps                         (    37 KB) -> running SSC... TIMEOUT (300.00s) | ojAlgo... TIMEOUT (300.75s)
+[ 32/104] pp08aCUTS.mps                    (    42 KB) -> running SSC... OPTIMAL (12.56s) | ojAlgo... OPTIMAL (22.14s) | BOTH OPT | match=YES | oj/ssc=1.76x
+[ 33/104] supportcase16.mps                (    45 KB) -> running SSC... OPTIMAL (0.51s) | ojAlgo... OPTIMAL (0.44s) | BOTH OPT | match=YES | oj/ssc=0.87x
+[ 34/104] gen-ip021.mps                    (    48 KB) -> running SSC... OPTIMAL (47.12s) | ojAlgo... OPTIMAL (100.54s) | BOTH OPT | match=YES | oj/ssc=2.13x
+[ 35/104] ran12x21.mps                     (    48 KB) -> running SSC... OPTIMAL (257.90s) | ojAlgo... TIMEOUT (300.12s)
+[ 36/104] vpm1.mps                         (    48 KB) -> running SSC... OPTIMAL (2.78s) | ojAlgo... OPTIMAL (0.51s) | BOTH OPT | match=YES | oj/ssc=0.19x
+[ 37/104] stein45.mps                      (    49 KB) -> running SSC... OPTIMAL (7.82s) | ojAlgo... OPTIMAL (13.68s) | BOTH OPT | match=YES | oj/ssc=1.75x
+[ 38/104] ran16x16.mps                     (    49 KB) -> running SSC... TIMEOUT (300.00s) | ojAlgo... TIMEOUT (300.15s)
+[ 39/104] neos-3611689-kaihu.mps           (    50 KB) -> running SSC... OPTIMAL (14.92s) | ojAlgo... OPTIMAL (15.67s) | BOTH OPT | match=YES | oj/ssc=1.05x
+[ 40/104] supportcase14.mps                (    50 KB) -> running SSC... OPTIMAL (0.63s) | ojAlgo... OPTIMAL (0.43s) | BOTH OPT | match=YES | oj/ssc=0.69x
+[ 41/104] neos-3610040-iskar.mps           (    51 KB) -> running SSC... OPTIMAL (7.57s) | ojAlgo... OPTIMAL (11.68s) | BOTH OPT | match=YES | oj/ssc=1.54x
+[ 42/104] modglob.mps                      (    51 KB) -> running SSC... OPTIMAL (29.59s) | ojAlgo... TIMEOUT (300.23s)
+[ 43/104] timtab1.mps                      (    52 KB) -> running SSC... TIMEOUT (300.00s) | ojAlgo... TIMEOUT (300.09s)
+[ 44/104] vpm2.mps                         (    54 KB) -> running SSC... OPTIMAL (14.73s) | ojAlgo... OPTIMAL (25.98s) | BOTH OPT | match=YES | oj/ssc=1.76x
+[ 45/104] enlight_hard.mps                 (    55 KB) -> running SSC... TIMEOUT (300.00s) | ojAlgo... OPTIMAL (270.25s)
+[ 46/104] neos-3611447-jijia.mps           (    57 KB) -> running SSC... OPTIMAL (10.89s) | ojAlgo... OPTIMAL (24.86s) | BOTH OPT | match=YES | oj/ssc=2.28x
+[ 47/104] mod008.mps                       (    60 KB) -> running SSC... OPTIMAL (1.69s) | ojAlgo... OPTIMAL (1.47s) | BOTH OPT | match=YES | oj/ssc=0.87x
+[ 48/104] sentoy.mps                       (    60 KB) -> running SSC... OPTIMAL (0.54s) | ojAlgo... OPTIMAL (0.39s) | BOTH OPT | match=YES | oj/ssc=0.71x
+[ 49/104] mas76.mps                        (    61 KB) -> running SSC... OPTIMAL (17.90s) | ojAlgo... OPTIMAL (18.32s) | BOTH OPT | match=YES | oj/ssc=1.02x
+[ 50/104] blend2.mps                       (    61 KB) -> running SSC... OPTIMAL (4.42s) | ojAlgo... OPTIMAL (3.17s) | BOTH OPT | match=YES | oj/ssc=0.72x
+[ 51/104] beavma.mps                       (    63 KB) -> running SSC... TIMEOUT (300.00s) | ojAlgo... OPTIMAL (9.84s)
+[ 52/104] gen-ip036.mps                    (    66 KB) -> running SSC... OPTIMAL (92.28s) | ojAlgo... OPTIMAL (114.35s) | BOTH OPT | match=YES | oj/ssc=1.24x
+[ 53/104] neos-2624317-amur.mps            (    68 KB) -> running SSC... OPTIMAL (94.50s) | ojAlgo... TIMEOUT (300.09s)
+[ 54/104] nexp-50-20-1-1.mps               (    71 KB) -> running SSC... TIMEOUT (300.00s) | ojAlgo... TIMEOUT (300.11s)
+[ 55/104] misc03.mps                       (    72 KB) -> running SSC... OPTIMAL (1.34s) | ojAlgo... OPTIMAL (0.78s) | BOTH OPT | match=YES | oj/ssc=0.58x
+[ 56/104] sp150x300d.mps                   (    74 KB) -> running SSC... TIMEOUT (300.00s) | ojAlgo... TIMEOUT (300.12s)
+[ 57/104] dcmulti.mps                      (    75 KB) -> running SSC... OPTIMAL (3.17s) | ojAlgo... OPTIMAL (1.54s) | BOTH OPT | match=YES | oj/ssc=0.49x
+[ 58/104] p0201.mps                        (    76 KB) -> running SSC... OPTIMAL (1.85s) | ojAlgo... OPTIMAL (0.89s) | BOTH OPT | match=YES | oj/ssc=0.48x
+[ 59/104] opt1217.mps                      (    76 KB) -> running SSC... TIMEOUT (300.00s) | ojAlgo... ERROR (191.04s)
+[ 60/104] f2gap40400.mps                   (    77 KB) -> running SSC... OPTIMAL (2.55s) | ojAlgo... OPTIMAL (0.57s) | BOTH OPT | match=YES | oj/ssc=0.22x
+[ 61/104] set1ch.mps                       (    81 KB) -> running SSC... TIMEOUT (300.00s) | ojAlgo... TIMEOUT (300.12s)
+[ 62/104] set1al.mps                       (    82 KB) -> running SSC... OPTIMAL (0.94s) | ojAlgo... OPTIMAL (0.49s) | BOTH OPT | match=YES | oj/ssc=0.52x
+[ 63/104] set1cl.mps                       (    82 KB) -> running SSC... OPTIMAL (0.29s) | ojAlgo... OPTIMAL (0.37s) | BOTH OPT | match=YES | oj/ssc=1.30x
+[ 64/104] timtab1CUTS.mps                  (    87 KB) -> running SSC... OPTIMAL (114.36s) | ojAlgo... TIMEOUT (300.08s)
+[ 65/104] p0282.mps                        (    89 KB) -> running SSC... OPTIMAL (2.71s) | ojAlgo... OPTIMAL (1.22s) | BOTH OPT | match=YES | oj/ssc=0.45x
+[ 66/104] p0291.mps                        (    90 KB) -> running SSC... OPTIMAL (0.22s) | ojAlgo... OPTIMAL (0.48s) | BOTH OPT | match=YES | oj/ssc=2.17x
+[ 67/104] rout.mps                         (    91 KB) -> running SSC... OPTIMAL (68.52s) | ojAlgo... TIMEOUT (300.07s)
+[ 68/104] enlight13.mps                    (    91 KB) -> running SSC... TIMEOUT (300.00s) | ojAlgo... TIMEOUT (300.05s)
+[ 69/104] p0548.mps                        (    92 KB) -> running SSC... OPTIMAL (2.62s) | ojAlgo... OPTIMAL (8.83s) | BOTH OPT | match=YES | oj/ssc=3.36x
+[ 70/104] neos-911880.mps                  (    93 KB) -> running SSC... TIMEOUT (300.00s) | ojAlgo... TIMEOUT (300.15s)
+[ 71/104] r50x360.mps                      (    95 KB) -> running SSC... TIMEOUT (300.00s) | ojAlgo... TIMEOUT (300.13s)
+[ 72/104] misc05.mps                       (   100 KB) -> running SSC... OPTIMAL (2.39s) | ojAlgo... OPTIMAL (1.09s) | BOTH OPT | match=YES | oj/ssc=0.46x
+[ 73/104] neos-1430701.mps                 (   101 KB) -> running SSC... TIMEOUT (300.00s) | ojAlgo... TIMEOUT (300.11s)
+[ 74/104] neos-3610051-istra.mps           (   102 KB) -> running SSC... OPTIMAL (12.35s) | ojAlgo... OPTIMAL (28.25s) | BOTH OPT | match=YES | oj/ssc=2.29x
+[ 75/104] bienst1.mps                      (   108 KB) -> running SSC... OPTIMAL (201.76s) | ojAlgo... OPTIMAL (14.21s) | BOTH OPT | match=YES | oj/ssc=0.07x
+[ 76/104] bienst2.mps                      (   108 KB) -> running SSC... TIMEOUT (300.00s) | ojAlgo... OPTIMAL (74.93s)
+[ 77/104] neos-3610173-itata.mps           (   108 KB) -> running SSC... OPTIMAL (8.76s) | ojAlgo... OPTIMAL (10.49s) | BOTH OPT | match=YES | oj/ssc=1.20x
+[ 78/104] graphdraw-gemcutter.mps          (   112 KB) -> running SSC... OPTIMAL (66.57s) | ojAlgo... TIMEOUT (300.07s)
+[ 79/104] neos-911970.mps                  (   116 KB) -> running SSC... TIMEOUT (300.00s) | ojAlgo... TIMEOUT (300.11s)
+[ 80/104] 22433.mps                        (   120 KB) -> running SSC... OPTIMAL (1.58s) | ojAlgo... OPTIMAL (0.79s) | BOTH OPT | match=YES | oj/ssc=0.50x
+[ 81/104] gen.mps                          (   122 KB) -> running SSC... OPTIMAL (0.33s) | ojAlgo... OPTIMAL (0.34s) | BOTH OPT | match=YES | oj/ssc=1.02x
+[ 82/104] 23588.mps                        (   124 KB) -> running SSC... OPTIMAL (3.44s) | ojAlgo... OPTIMAL (2.31s) | BOTH OPT | match=YES | oj/ssc=0.67x
+[ 83/104] ic97_tension.mps                 (   136 KB) -> running SSC... TIMEOUT (300.00s) | ojAlgo... OPTIMAL (168.16s)
+[ 84/104] aflow30a.mps                     (   138 KB) -> running SSC... OPTIMAL (98.14s) | ojAlgo... OPTIMAL (85.56s) | BOTH OPT | match=YES | oj/ssc=0.87x
+[ 85/104] fixnet6.mps                      (   140 KB) -> running SSC... OPTIMAL (2.87s) | ojAlgo... OPTIMAL (4.98s) | BOTH OPT | match=YES | oj/ssc=1.74x
+[ 86/104] fixnet4.mps                      (   142 KB) -> running SSC... OPTIMAL (2.27s) | ojAlgo... OPTIMAL (3.80s) | BOTH OPT | match=YES | oj/ssc=1.67x
+[ 87/104] fixnet3.mps                      (   142 KB) -> running SSC... OPTIMAL (0.53s) | ojAlgo... OPTIMAL (1.93s) | BOTH OPT | match=YES | oj/ssc=3.64x
+[ 88/104] mik-250-1-100-1.mps              (   168 KB) -> running SSC... TIMEOUT (300.00s) | ojAlgo... TIMEOUT (300.10s)
+[ 89/104] cracpb1.mps                      (   169 KB) -> running SSC... OPTIMAL (4.85s) | ojAlgo... OPTIMAL (0.43s) | BOTH OPT | match=YES | oj/ssc=0.09x
+[ 90/104] air01.mps                        (   182 KB) -> running SSC... OPTIMAL (0.16s) | ojAlgo... OPTIMAL (0.27s) | BOTH OPT | match=YES | oj/ssc=1.71x
+[ 91/104] pigeon-08.mps                    (   186 KB) -> running SSC... TIMEOUT (300.00s) | ojAlgo... OPTIMAL (254.41s)
+[ 92/104] exp-1-500-5-5.mps                (   204 KB) -> running SSC... TIMEOUT (300.00s) | ojAlgo... TIMEOUT (300.22s)
+[ 93/104] gsvm2rl3.mps                     (   209 KB) -> running SSC... TIMEOUT (300.00s) | ojAlgo... TIMEOUT (300.16s)
+[ 94/104] bppc8-02.mps                     (   218 KB) -> running SSC... OPTIMAL (6.43s) | ojAlgo... OPTIMAL (2.89s) | BOTH OPT | match=YES | oj/ssc=0.45x
+[ 95/104] prod1.mps                        (   241 KB) -> running SSC... OPTIMAL (16.68s) | ojAlgo... OPTIMAL (24.02s) | BOTH OPT | match=YES | oj/ssc=1.44x
+[ 96/104] mik-250-20-75-3.mps              (   276 KB) -> running SSC... OPTIMAL (30.31s) | ojAlgo... OPTIMAL (43.20s) | BOTH OPT | match=YES | oj/ssc=1.43x
+[ 97/104] mik-250-20-75-5.mps              (   276 KB) -> running SSC... OPTIMAL (35.74s) | ojAlgo... OPTIMAL (23.79s) | BOTH OPT | match=YES | oj/ssc=0.67x
+[ 98/104] mik-250-20-75-2.mps              (   276 KB) -> running SSC... OPTIMAL (37.27s) | ojAlgo... OPTIMAL (39.43s) | BOTH OPT | match=YES | oj/ssc=1.06x
+[ 99/104] mik-250-20-75-4.mps              (   276 KB) -> running SSC... OPTIMAL (169.33s) | ojAlgo... OPTIMAL (133.40s) | BOTH OPT | match=YES | oj/ssc=0.79x
+[100/104] mik-250-20-75-1.mps              (   276 KB) -> running SSC... OPTIMAL (28.59s) | ojAlgo... OPTIMAL (15.52s) | BOTH OPT | match=YES | oj/ssc=0.54x
+[101/104] misc07.mps                       (   279 KB) -> running SSC... OPTIMAL (7.67s) | ojAlgo... OPTIMAL (11.00s) | BOTH OPT | match=YES | oj/ssc=1.44x
+[102/104] dfn-gwin-UUM.mps                 (   366 KB) -> running SSC... OPTIMAL (150.05s) | ojAlgo... TIMEOUT (300.08s)
+[103/104] prod2.mps                        (   449 KB) -> running SSC... OPTIMAL (20.11s) | ojAlgo... OPTIMAL (111.11s) | BOTH OPT | match=YES | oj/ssc=5.53x
+[104/104] neos17.mps                       (   954 KB) -> running SSC... TIMEOUT (300.00s) | ojAlgo... TIMEOUT (300.07s)
+
+====================================================================================
+ BENCHMARK SUMMARY: SSC-LP 5.1.5 vs ojAlgo 58.2.0
+====================================================================================
+ Environment    : Linux 6.6.159+ (amd64) | vCPUs=8 | Java 22.0.2
+ Total problems : 104  (timeout=300s, threads=8, -Xmx8g, warmup=true)
+------------------------------------------------------------------------------------
+ Status          |     SSC-LP |     ojAlgo
+------------------------------------------------------------------------------------
+ OPTIMAL         |         82 |         80
+ TIMEOUT         |         22 |         23
+ ERROR           |          0 |          1
+------------------------------------------------------------------------------------
+ Solved OPTIMAL by BOTH    : 75 (obj match: 75, mismatch: 0)
+ Solved OPTIMAL by SSC only: 7
+ Solved OPTIMAL by ojA only: 5
+------------------------------------------------------------------------------------
+ HEAD-TO-HEAD - ALL COMMON OPTIMAL PROBLEMS (75 instances, seconds)
+------------------------------------------------------------------------------------
+ Metric (Total = Parse+Solve) |       SSC-LP |       ojAlgo | oj/SSC ratio
+   Wins (faster)              |           39 |           36 |
+   Sum (s)                    |      1136.41 |      1114.40 |        0.98x
+   Mean (s)                   |        15.15 |        14.86 |        0.98x
+   Median (s)                 |         2.71 |         1.54 |        0.57x
+   Shifted Geo Mean (s, +1s)  |         4.25 |         4.01 |        0.94x
+------------------------------------------------------------------------------------
+ Metric (Solve only)          |       SSC-LP |       ojAlgo | oj/SSC ratio
+   Wins (faster)              |           39 |           36 |
+   Sum (s)                    |      1133.09 |      1113.06 |        0.98x
+   Mean (s)                   |        15.11 |        14.84 |        0.98x
+   Median (s)                 |         2.66 |         1.51 |        0.57x
+   Shifted Geo Mean (s, +1s)  |         4.18 |         3.99 |        0.95x
+------------------------------------------------------------------------------------
+ HEAD-TO-HEAD - NON-TRIVIAL COMMON OPTIMAL (max solve >= 1.0s) (50 instances, seconds)
+------------------------------------------------------------------------------------
+ Metric (Total = Parse+Solve) |       SSC-LP |       ojAlgo | oj/SSC ratio
+   Wins (faster)              |           26 |           24 |
+   Sum (s)                    |      1128.80 |      1106.84 |        0.98x
+   Mean (s)                   |        22.58 |        22.14 |        0.98x
+   Median (s)                 |         7.74 |        10.74 |        1.39x
+   Shifted Geo Mean (s, +1s)  |         9.60 |         8.90 |        0.93x
+------------------------------------------------------------------------------------
+ Metric (Solve only)          |       SSC-LP |       ojAlgo | oj/SSC ratio
+   Wins (faster)              |           26 |           24 |
+   Sum (s)                    |      1126.21 |      1105.79 |        0.98x
+   Mean (s)                   |        22.52 |        22.12 |        0.98x
+   Median (s)                 |         7.69 |        10.72 |        1.39x
+   Shifted Geo Mean (s, +1s)  |         9.52 |         8.86 |        0.93x
+====================================================================================
+
+Summary saved to: /content/drive/MyDrive/COLAB/java_benchmark/results_ssc_5.1.5_vs_ojalgo_58.2.0_run1/miplib_ssc_5.1.5_vs_ojalgo_58.2.0_summary.txt

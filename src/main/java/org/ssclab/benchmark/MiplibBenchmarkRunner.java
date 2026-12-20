@@ -38,7 +38,7 @@ import java.util.stream.Stream;
  *   --threads=4
  *   --xmx=8g
  *   --warmup=true
- *   --out=results/miplib_ssc_vs_ojalgo.csv
+ *   --out=results/miplib_ssc_vs_ojalgo.csv 
  *   --maxSizeMb=0
  *   --limit=0
  *   --resume=true
